@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚽ Bolão Copa 26
 
-## Getting Started
+Bem-vindo ao **Bolão Copa 26**, a plataforma definitiva para você e seus amigos testarem seus conhecimentos de futebol e concorrerem a prêmios incríveis durante a maior competição do mundo!
 
-First, run the development server:
+## 🚀 Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Autenticação Segura**: Login e cadastro integrados com Supabase Auth.
+- **Área de Palpites**: Interface moderna para preencher resultados de todos os jogos.
+- **Ranking em Tempo Real**: Veja sua posição e a pontuação dos outros competidores instantaneamente.
+- **Regras Automatizadas**: Sistema de pontuação inteligente (2 pontos para acerto exato, 1 ponto para resultado).
+- **Gestão de Perfil**: Gerencie seus dados e sua chave PIX para recebimento de premiações.
+- **Modal de Pagamento**: Integração visual com QR Code PIX para ativação de conta.
+- **Painel Administrativo Dinâmico**: Controle total sobre as regras do bolão, incluindo taxas, pontuação e distribuição de prêmios em tempo real.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tecnologias
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Estilização**: Tailwind CSS com design premium (Dark Mode, Glassmorphism).
+- **Backend & Banco de Dados**: [Supabase](https://supabase.com/) (Postgres + Auth).
+- **Linguagem**: TypeScript.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Configuração Local
 
-## Learn More
+1. **Clone o repositório**:
+   ```bash
+   git clone [url-do-repositorio]
+   cd bolao-copa
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Instale as dependências**:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configure as Variáveis de Ambiente**:
+   Crie um arquivo `.env.local` na raiz do projeto e adicione suas credenciais:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=sua-url-do-supabase
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon-do-supabase
+   NEXT_PUBLIC_PIX_KEY=sua-chave-pix-de-pagamento
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Inicie o servidor de desenvolvimento**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🏆 Regras e Premiação (Customizáveis)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+As regras do bolão são totalmente dinâmicas e podem ser ajustadas pelos administradores através do painel de controle.
+## 📝 Licença
+
+Este projeto está sob a licença [MIT](LICENSE).
+
+---
+Desenvolvido com ❤️ para a torcida da Copa do Mundo de 2026.
+
