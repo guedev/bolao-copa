@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { updateProfile } from '@/app/auth/actions'
+import { getSettings } from '@/lib/services/settings'
+import { ProfilePaymentSection } from '@/components/ProfilePaymentSection'
 import Link from 'next/link'
 
 export default async function ProfilePage(props: { searchParams: Promise<{ error?: string, success?: string }> }) {
@@ -18,6 +20,9 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
     .select('name, email, pix_key, has_paid')
     .eq('id', user.id)
     .single()
+
+  const settings = await getSettings()
+  const pixKey = process.env.NEXT_PUBLIC_PIX_KEY || ''
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
@@ -104,20 +109,31 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
         </form>
       </div>
 
-      <div className="rounded-3xl border border-[#1E2330] bg-[#151A22] p-6 shadow-xl space-y-4">
-        <h3 className="text-lg font-bold text-white tracking-tight">Status da Participação</h3>
-        <div className="flex items-center gap-3">
-          <div className={`h-3 w-3 rounded-full ${profile?.has_paid ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]' : 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]'}`}></div>
-          <span className="text-sm font-bold text-slate-300">
-            {profile?.has_paid ? 'Inscrição Confirmada' : 'Aguardando Pagamento da Taxa'}
-          </span>
+      <div className="rounded-3xl border border-[#1E2330] bg-[#151A22] p-6 shadow-xl space-y-6">
+        <div className="space-y-4">
+          <h3 className="text-lg font-bold text-white tracking-tight">Status da Participação</h3>
+          <div className="flex items-center gap-3">
+            <div className={`h-3 w-3 rounded-full ${profile?.has_paid ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]' : 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]'}`}></div>
+            <span className="text-sm font-bold text-slate-300">
+              {profile?.has_paid ? 'Inscrição Confirmada' : 'Aguardando Pagamento da Taxa'}
+            </span>
+          </div>
+          {!profile?.has_paid && (
+            <p className="text-xs text-slate-500 font-medium leading-relaxed">
+              Sua participação nos prêmios só será válida após a confirmação do pagamento da taxa do bolão. 
+              Clique no botão abaixo para ver os dados de pagamento.
+            </p>
+          )}
         </div>
+
         {!profile?.has_paid && (
-          <p className="text-xs text-slate-500 font-medium">
-            Sua participação nos prêmios só será válida após a confirmação do pagamento da taxa do bolão.
-          </p>
+          <ProfilePaymentSection 
+            pixKey={pixKey} 
+            enrollmentFee={settings.enrollment_fee} 
+          />
         )}
       </div>
     </main>
   )
 }
+

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export function PaymentModal({ pixKey, enrollmentFee }: { pixKey: string, enrollmentFee: number }) {
+export function PaymentModal({ pixKey, enrollmentFee, onClose }: { pixKey: string, enrollmentFee: number, onClose?: () => void }) {
   const [copied, setCopied] = useState(false)
 
   const copyToClipboard = () => {
@@ -16,11 +16,26 @@ export function PaymentModal({ pixKey, enrollmentFee }: { pixKey: string, enroll
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Overlay */}
-      <div className="absolute inset-0 bg-[#0B0E14]/80 backdrop-blur-md" />
+      <div 
+        className="absolute inset-0 bg-[#0B0E14]/80 backdrop-blur-md" 
+        onClick={onClose}
+      />
       
       {/* Modal Content */}
       <div className="relative w-full max-w-md rounded-[2.5rem] border border-[#1E2330] bg-[#151A22] p-8 shadow-[0_0_50px_rgba(43,217,208,0.15)] overflow-hidden animate-in zoom-in duration-300">
         
+        {/* Close Button */}
+        {onClose && (
+          <button 
+            onClick={onClose}
+            className="absolute top-6 right-6 h-10 w-10 rounded-full bg-[#1E2330] border border-[#2bd9d0]/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#2bd9d0]/10 transition-all z-10"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        )}
+
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 -mr-16 -mt-16 h-40 w-40 rounded-full bg-[#2bd9d0] opacity-5 blur-3xl"></div>
         <div className="absolute bottom-0 left-0 -ml-16 -mb-16 h-40 w-40 rounded-full bg-amber-500 opacity-5 blur-3xl"></div>
@@ -81,15 +96,24 @@ export function PaymentModal({ pixKey, enrollmentFee }: { pixKey: string, enroll
               )}
             </div>
 
-            <Link 
-              href="/"
-              className="flex w-full items-center justify-center rounded-2xl border border-[#1E2330] bg-[#1E2330]/50 py-3.5 text-sm font-bold text-slate-300 transition-all hover:bg-[#1E2330] hover:text-white group active:scale-95"
-            >
-              <svg className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              Voltar para o Início
-            </Link>
+            {onClose ? (
+              <button 
+                onClick={onClose}
+                className="flex w-full items-center justify-center rounded-2xl border border-[#1E2330] bg-[#1E2330]/50 py-3.5 text-sm font-bold text-slate-300 transition-all hover:bg-[#1E2330] hover:text-white group active:scale-95"
+              >
+                Fechar
+              </button>
+            ) : (
+              <Link 
+                href="/"
+                className="flex w-full items-center justify-center rounded-2xl border border-[#1E2330] bg-[#1E2330]/50 py-3.5 text-sm font-bold text-slate-300 transition-all hover:bg-[#1E2330] hover:text-white group active:scale-95"
+              >
+                <svg className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Voltar para o Início
+              </Link>
+            )}
           </div>
 
           <div className="mt-8 w-full pt-6 border-t border-[#1E2330]/50">
@@ -102,3 +126,4 @@ export function PaymentModal({ pixKey, enrollmentFee }: { pixKey: string, enroll
     </div>
   )
 }
+
